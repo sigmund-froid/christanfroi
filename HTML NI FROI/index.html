@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional Portfolio of Christan Froy F. Ducusin, RCrim." />
+  <meta name="author" content="Christan Froy F. Ducusin" />
+
+  <title>Christan Froy F. Ducusin | Professional Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       GLOBAL VARIABLES
+    ========================================================= */
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #d4af37;
+      --accent-light: #f4d77d;
+      --text: #334155;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+      --radius: 18px;
+      --transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] {
+      --primary: #020617;
+      --secondary: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --light: #020617;
+      --white: #0f172a;
+      --border: #1e293b;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+      transition: var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* =========================================================
+       PRELOADER
+    ========================================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader {
+      width: 55px;
+      height: 55px;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -7px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15), transparent 30%),
+        linear-gradient(135deg, #020617 0%, #0f172a 55%, #172554 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding-top: 75px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 50%;
+      right: -150px;
+      bottom: -150px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      color: var(--accent-light);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .typing {
+      font-size: 1.3rem;
+      color: #cbd5e1;
+      min-height: 35px;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: #94a3b8;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212,175,55,0.25);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,0.25);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-frame {
+      width: 330px;
+      height: 420px;
+      border-radius: 25px;
+      border: 1px solid rgba(212,175,55,0.35);
+      padding: 12px;
+      position: relative;
+      transform: rotate(3deg);
+      transition: var(--transition);
+    }
+
+    .profile-frame:hover {
+      transform: rotate(0deg) translateY(-10px);
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(15,23,42,0.25), rgba(15,23,42,0.55)),
+        url("profile.jpg")
+        center/cover;
+        filter: brightness(1.2);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 30px;
+      left: -35px;
+      background: var(--accent);
+      color: #111827;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================================================
+       SECTION HEADERS
+    ========================================================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .section-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin: 10px 0 15px;
+    }
+
+    [data-theme="dark"] .section-header h2 {
+      color: #f8fafc;
+    }
+
+    .section-header p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 700px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(15,23,42,0.15), rgba(15,23,42,0.35)),
+        url("about.jpg")
+        center/cover;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    [data-theme="dark"] .about-text h3 {
+      color: #f8fafc;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .info-item {
+      padding: 15px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    [data-theme="dark"] .info-item strong {
+      color: #f8fafc;
+    }
+
+    .info-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       STATS
+    ========================================================= */
+    .stats {
+      background: var(--primary);
+      color: white;
+      padding: 60px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: var(--accent);
+      font-size: 2.5rem;
+    }
+
+    .stat p {
+      color: #94a3b8;
+    }
+
+    /* =========================================================
+       TIMELINE
+    ========================================================= */
+    .timeline {
+      position: relative;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      width: 50%;
+      padding: 20px 40px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      margin-left: 50%;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 28px;
+      width: 15px;
+      height: 15px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 4px solid var(--light);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -7px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -7px;
+    }
+
+    .timeline-card {
+      background: var(--white);
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-card span {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .timeline-card h3 {
+      color: var(--primary);
+      margin: 7px 0;
+    }
+
+    [data-theme="dark"] .timeline-card h3 {
+      color: #f8fafc;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       SKILLS
+    ========================================================= */
+    .skills {
+      background: var(--white);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .skill {
+      margin-bottom: 25px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .skill-info span:last-child {
+      color: var(--accent);
+    }
+
+    .skill-bar {
+      height: 9px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: 20px;
+      transition: width 1.5s ease;
+    }
+
+    /* =========================================================
+       ACHIEVEMENTS
+    ========================================================= */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .achievement-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 35px 25px;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .achievement-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+    }
+
+    .achievement-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .achievement-card h3 {
+      color: #f8fafc;
+    }
+
+    .achievement-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       EXPERIENCE CARDS
+    ========================================================= */
+    .experience {
+      background: var(--white);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .experience-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--light);
+      transition: var(--transition);
+    }
+
+    .experience-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .experience-number {
+      font-size: 2.5rem;
+      color: var(--accent);
+      font-weight: 800;
+      opacity: 0.5;
+    }
+
+    .experience-card h3 {
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    [data-theme="dark"] .experience-card h3 {
+      color: #f8fafc;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       GALLERY
+    ========================================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery-item {
+      height: 450px;
+      overflow: hidden;
+      border-radius: 15px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,23,42,0.75);
+      display: grid;
+      place-items: center;
+      color: white;
+      opacity: 0;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    .contact {
+      background: var(--primary);
+      color: white;
+    }
+
+    .contact .section-header h2 {
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 60px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #94a3b8;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .contact-item span {
+      color: #cbd5e1;
+    }
+
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: #020617;
+      color: #64748b;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+    #backTop {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 45px;
+      height: 45px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111827;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 500;
+      font-size: 1.2rem;
+    }
+
+    #backTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE DESIGN
+    ========================================================= */
+    @media (max-width: 900px) {
+
+      .hero-content,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-card {
+        margin-top: 30px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .achievement-grid,
+      .experience-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 400px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 30px;
+        transform: translateY(-150%);
+        transition: var(--transition);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 650px) {
+
+      section {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .profile-frame {
+        width: 280px;
+        height: 360px;
+      }
+
+      .stats-grid,
+      .achievement-grid,
+      .experience-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 10px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding-left: 40px;
+        padding-right: 0;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 3px;
+        right: auto;
+      }
+
+      .contact-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       PRELOADER
+  ======================================================== -->
+  <div id="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- =======================================================
+       NAVIGATION
+  ======================================================== -->
+  <header>
+    <div class="container">
+      <nav>
+
+        <a href="#home" class="logo">
+          C<span>F</span>D.
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            ☾
+          </button>
+
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+            ☰
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+  <section class="hero" id="home">
+
+    <div class="container hero-content">
+
+      <div class="hero-text reveal">
+
+        <div class="hero-tag">
+          Professional Portfolio
+        </div>
+
+        <h1>
+          Christan Froy<br>
+          <span>F. Ducusin</span>
+        </h1>
+
+        <div class="typing">
+          <span id="typingText"></span>
+        </div>
+
+        <p class="hero-description">
+          A dedicated criminology professional with a passion for public
+          service, law enforcement, criminal investigation, and community
+          safety. Committed to integrity, professionalism, and continuous
+          learning in the pursuit of a career in public service.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">
+            Explore My Portfolio
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Contact Me
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-card reveal">
+
+        <div class="profile-frame">
+
+          <!-- Replace this background image with your own photo -->
+          <div class="profile-image"></div>
+
+          <div class="badge">
+            RCrim.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       ABOUT
+  ======================================================== -->
+  <section class="about" id="about">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">Get to Know Me</span>
+        <h2>About Me</h2>
+        <p>
+          A brief introduction to my professional journey,
+          values, and aspirations.
+        </p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-image reveal"></div>
+
+        <div class="about-text reveal">
+
+          <h3>Dedicated to Service and Excellence</h3>
+
+          <p>
+            I am Christan Froy F. Ducusin, RCrim., a criminology professional
+            with a strong interest in law enforcement, criminal investigation,
+            forensic science, and public service.
+          </p>
+
+          <p>
+            My academic and practical experiences have allowed me to develop
+            skills in documentation, observation, communication, investigation,
+            and professional discipline.
+          </p>
+
+          <p>
+            I aspire to contribute to society through ethical, responsible,
+            and competent public service while continuously improving my
+            knowledge and professional capabilities.
+          </p>
+
+          <div class="info-grid">
+
+            <div class="info-item">
+              <strong>Name</strong>
+              <span>Christan Froy F. Ducusin</span>
+            </div>
+
+            <div class="info-item">
+              <strong>Profession</strong>
+              <span>Registered Criminologist</span>
+            </div>
+
+            <div class="info-item">
+              <strong>Field</strong>
+              <span>Criminology & Law Enforcement</span>
+            </div>
+
+            <div class="info-item">
+              <strong>Goal</strong>
+              <span>Public Service</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       STATS
+  ======================================================== -->
+  <section class="stats">
+
+    <div class="container stats-grid">
+
+      <div class="stat reveal">
+        <h3 data-count="1">0</h3>
+        <p>Regional CLE Rank</p>
+      </div>
+
+      <div class="stat reveal">
+        <h3 data-count="5">0</h3>
+        <p>OJT Experiences</p>
+      </div>
+
+      <div class="stat reveal">
+        <h3 data-count="100">0</h3>
+        <p>% Commitment</p>
+      </div>
+
+      <div class="stat reveal">
+        <h3 data-count="24">0</h3>
+        <p>Hours of Dedication</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       EDUCATION
+  ======================================================== -->
+  <section id="education">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">My Journey</span>
+        <h2>Education & Training</h2>
+        <p>
+          The academic and professional experiences that shaped my journey.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-card">
+            <span>Academic Foundation</span>
+            <h3>Bachelor of Science in Criminology</h3>
+            <p>
+              Saint Louis College
+            </p>
+            <p>
+              Developed knowledge in criminal justice, criminological theories,
+              law enforcement, forensic science, criminal investigation,
+              and legal medicine.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-card">
+            <span>Professional Review</span>
+            <h3>Criminologist Licensure Examination</h3>
+            <p>
+              February 2026
+            </p>
+            <p>
+              Successfully completed the professional licensure journey and
+              achieved a notable regional ranking.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-card">
+            <span>Professional Development</span>
+            <h3>Law Enforcement Field Training</h3>
+            <p>
+              Practical Training & OJT
+            </p>
+            <p>
+              Gained exposure to police operations, corrections,
+              firefighting, security, documentation, and public service.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       EXPERIENCE
+  ======================================================== -->
+  <section class="experience" id="experience">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">Professional Exposure</span>
+        <h2>OJT & Field Experience</h2>
+        <p>
+          Practical experiences gained through internships and field training.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <div class="experience-card reveal">
+          <div class="experience-number">01</div>
+          <h3>BJMP San Fernando City Jail</h3>
+          <p>
+            Participated in flag raising ceremonies, PDL supervision,
+            Operation Greyhound, Therapeutic Community Modality Program,
+            skills training activities, and escorting PDLs to court.
+          </p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-number">02</div>
+          <h3>San Juan Municipal Police Station</h3>
+          <p>
+            Gained experience in handling clients, documentation,
+            blotter-related activities, police station operations,
+            and patrol exposure.
+          </p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-number">03</div>
+          <h3>BFP San Juan Fire Station</h3>
+          <p>
+            Participated in firefighting training, PPE familiarization,
+            knot tying, rappelling, fire safety activities,
+            and firetruck operations.
+          </p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-number">04</div>
+          <h3>Saint Louis College</h3>
+          <p>
+            Performed gate post duties, student supervision,
+            event security, and other campus safety responsibilities.
+          </p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-number">05</div>
+          <h3>Police Provincial Office</h3>
+          <p>
+            Assigned to the Police Operations and Management Unit,
+            gaining exposure to report proofreading and administrative
+            police operations.
+          </p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-number">06</div>
+          <h3>Community Activities</h3>
+          <p>
+            Participated in community-oriented activities including
+            mangrove planting, women's month activities,
+            and fire safety programs.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       SKILLS
+  ======================================================== -->
+  <section class="skills" id="skills">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">My Capabilities</span>
+        <h2>Professional Skills</h2>
+        <p>
+          Skills developed through academic preparation,
+          field exposure, and continuous learning.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Criminal Investigation</span>
+              <span>90%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Documentation & Report Writing</span>
+              <span>90%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Communication</span>
+              <span>88%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="88%"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Microsoft Office</span>
+              <span>90%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Forensic Science</span>
+              <span>85%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="85%"></div>
+            </div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-info">
+              <span>Teamwork & Leadership</span>
+              <span>92%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="92%"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       ACHIEVEMENTS
+  ======================================================== -->
+  <section id="achievements">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">Milestones</span>
+        <h2>Achievements</h2>
+        <p>
+          Milestones that represent dedication, perseverance,
+          and commitment to professional excellence.
+        </p>
+      </div>
+
+      <div class="achievement-grid">
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🏆</div>
+          <h3>Top 1 – Region I</h3>
+          <p>
+            February 2026 Criminologist Licensure Examination
+          </p>
+        </div>
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🎓</div>
+          <h3>Registered Criminologist</h3>
+          <p>
+            Successfully achieved professional registration
+            in the field of criminology.
+          </p>
+        </div>
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🛡️</div>
+          <h3>Law Enforcement Training</h3>
+          <p>
+            Completed practical exposure across police,
+            corrections, firefighting, and security environments.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       GALLERY
+  ======================================================== -->
+  <section class="experience" id="gallery">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">Memories & Experiences</span>
+        <h2>Gallery</h2>
+        <p>
+          Replace these sample images with your own OJT,
+          graduation, training, and achievement photos.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item reveal">
+          <img
+            src="gallery1.jpg"
+            alt="Professional achievement"
+          />
+          <div class="gallery-overlay">
+            Professional Journey
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <img
+            src="gallery3.jpg"
+            alt="Professional training"
+          />
+          <div class="gallery-overlay">
+            Training
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <img
+            src="gallery2.jpg"
+            alt="Teamwork"
+          />
+          <div class="gallery-overlay">
+            Teamwork
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       CONTACT
+  ======================================================== -->
+  <section class="contact" id="contact">
+
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="eyebrow">Let's Connect</span>
+        <h2>Contact Me</h2>
+        <p>
+          Feel free to reach out for professional opportunities,
+          collaboration, or networking.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+
+          <h3>Let's Start a Conversation</h3>
+
+          <p>
+            I am open to professional opportunities and meaningful
+            connections that allow me to contribute my knowledge,
+            skills, and dedication to public service.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <span>your.email@example.com</span>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <span>+63 XXX XXX XXXX</span>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <span>Philippines</span>
+          </div>
+
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =======================================================
+       FOOTER
+  ======================================================== -->
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © <span id="year"></span>
+        Christan Froy F. Ducusin.
+        All Rights Reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backTop" aria-label="Back to top">
+    ↑
+  </button>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+  ======================================================== -->
+  <script>
+
+    /* =====================================================
+       PRELOADER
+    ===================================================== */
+    window.addEventListener("load", () => {
+      document
+        .getElementById("preloader")
+        .classList.add("hide");
+    });
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+
+    /* =====================================================
+       DARK MODE
+    ===================================================== */
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+      if (currentTheme === "dark") {
+
+        document.documentElement.removeAttribute("data-theme");
+
+        themeToggle.textContent = "☾";
+
+        localStorage.setItem("theme", "light");
+
+      } else {
+
+        document.documentElement.setAttribute(
+          "data-theme",
+          "dark"
+        );
+
+        themeToggle.textContent = "☀";
+
+        localStorage.setItem("theme", "dark");
+
+      }
+
+    });
+
+
+    /* =====================================================
+       LOAD SAVED THEME
+    ===================================================== */
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+
+      document.documentElement.setAttribute(
+        "data-theme",
+        "dark"
+      );
+
+      themeToggle.textContent = "☀";
+
+    }
+
+
+    /* =====================================================
+       TYPING ANIMATION
+    ===================================================== */
+    const typingText =
+      document.getElementById("typingText");
+
+    const phrases = [
+      "Registered Criminologist",
+      "Criminology Professional",
+      "Aspiring Law Enforcement Officer",
+      "Public Service Advocate",
+      "Future Public Servant"
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+
+      const currentPhrase =
+        phrases[phraseIndex];
+
+      if (!deleting) {
+
+        typingText.textContent =
+          currentPhrase.substring(
+            0,
+            charIndex + 1
+          );
+
+        charIndex++;
+
+        if (charIndex === currentPhrase.length) {
+
+          deleting = true;
+
+          setTimeout(
+            typeEffect,
+            1800
+          );
+
+          return;
+        }
+
+      } else {
+
+        typingText.textContent =
+          currentPhrase.substring(
+            0,
+            charIndex - 1
+          );
+
+        charIndex--;
+
+        if (charIndex === 0) {
+
+          deleting = false;
+
+          phraseIndex =
+            (phraseIndex + 1) %
+            phrases.length;
+
+        }
+
+      }
+
+      setTimeout(
+        typeEffect,
+        deleting ? 50 : 100
+      );
+
+    }
+
+    typeEffect();
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+
+      const windowHeight =
+        window.innerHeight;
+
+      revealElements.forEach(element => {
+
+        const elementTop =
+          element.getBoundingClientRect().top;
+
+        if (
+          elementTop <
+          windowHeight - 100
+        ) {
+
+          element.classList.add("active");
+
+        }
+
+      });
+
+    }
+
+    window.addEventListener(
+      "scroll",
+      revealOnScroll
+    );
+
+    revealOnScroll();
+
+
+    /* =====================================================
+       SKILL BAR ANIMATION
+    ===================================================== */
+    const skillBars =
+      document.querySelectorAll(
+        ".skill-progress"
+      );
+
+    const skillObserver =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              const width =
+                entry.target.dataset.width;
+
+              entry.target.style.width =
+                width;
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.5
+        }
+      );
+
+    skillBars.forEach(bar => {
+      skillObserver.observe(bar);
+    });
+
+
+    /* =====================================================
+       COUNTER ANIMATION
+    ===================================================== */
+    const counters =
+      document.querySelectorAll(
+        "[data-count]"
+      );
+
+    const counterObserver =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (
+              entry.isIntersecting &&
+              !entry.target.classList.contains("counted")
+            ) {
+
+              const counter =
+                entry.target;
+
+              const target =
+                Number(
+                  counter.dataset.count
+                );
+
+              let current = 0;
+
+              const increment =
+                Math.max(
+                  1,
+                  Math.ceil(target / 50)
+                );
+
+              const updateCounter =
+                () => {
+
+                  current += increment;
+
+                  if (
+                    current >= target
+                  ) {
+
+                    counter.textContent =
+                      target + (target === 100 ? "%" : "");
+
+                    counter.classList.add(
+                      "counted"
+                    );
+
+                    return;
+
+                  }
+
+                  counter.textContent =
+                    current;
+
+                  requestAnimationFrame(
+                    updateCounter
+                  );
+
+                };
+
+              updateCounter();
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.7
+        }
+      );
+
+    counters.forEach(counter => {
+      counterObserver.observe(counter);
+    });
+
+
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
+    const backTop =
+      document.getElementById("backTop");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        if (window.scrollY > 500) {
+
+          backTop.classList.add("show");
+
+        } else {
+
+          backTop.classList.remove("show");
+
+        }
+
+      }
+    );
+
+    backTop.addEventListener(
+      "click",
+      () => {
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }
+    );
+
+
+    /* =====================================================
+       ACTIVE NAVIGATION
+    ===================================================== */
+    const sections =
+      document.querySelectorAll(
+        "section[id]"
+      );
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        let currentSection = "";
+
+        sections.forEach(section => {
+
+          const sectionTop =
+            section.offsetTop - 120;
+
+          if (
+            window.scrollY >= sectionTop
+          ) {
+
+            currentSection =
+              section.getAttribute("id");
+
+          }
+
+        });
+
+        document
+          .querySelectorAll(".nav-links a")
+          .forEach(link => {
+
+            link.classList.remove(
+              "active"
+            );
+
+            if (
+              link.getAttribute("href") ===
+              "#" + currentSection
+            ) {
+
+              link.classList.add(
+                "active"
+              );
+
+            }
+
+          });
+
+      }
+    );
+
+
+    /* =====================================================
+       CONTACT FORM
+       NOTE:
+       This demo does not send emails.
+       Connect it to Formspree, EmailJS, or your backend.
+    ===================================================== */
+    const contactForm =
+      document.getElementById(
+        "contactForm"
+      );
+
+    contactForm.addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById(
+            "name"
+          ).value;
+
+        alert(
+          "Thank you, " +
+          name +
+          "! Your message has been received."
+        );
+
+        contactForm.reset();
+
+      }
+    );
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+    document.getElementById(
+      "year"
+    ).textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
